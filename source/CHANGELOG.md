@@ -1,3 +1,11 @@
+## [3.2.1](https://github.com/James-Frowen/SimpleWebTransport/compare/v3.2.0...v3.2.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* adding lock for SHA1 to avoid 2 threads using it at the same time when many new connections happen at once ([08b1bb8](https://github.com/James-Frowen/SimpleWebTransport/commit/08b1bb8b3c03693dbd3a6c41987389d2f3db5b7a)), closes [#24](https://github.com/James-Frowen/SimpleWebTransport/issues/24)
+* disposing SHA1 in ClientHandshake ([6dc11a9](https://github.com/James-Frowen/SimpleWebTransport/commit/6dc11a9e0a3d242c7df5656bff6f8e9ac0cc3ebf))
+
 # [3.2.0](https://github.com/James-Frowen/SimpleWebTransport/compare/v3.1.0...v3.2.0) (2026-11-25)
 
 
