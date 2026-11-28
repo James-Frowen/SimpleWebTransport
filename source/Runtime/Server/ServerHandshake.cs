@@ -20,6 +20,7 @@ namespace JamesFrowen.SimpleWeb
         private readonly int maxHttpHeaderSize = 3000;
 
         private readonly SHA1 sha1 = SHA1.Create();
+        private readonly object sha1Lock = new object();
         private readonly BufferPool bufferPool;
 
         public ServerHandshake(BufferPool bufferPool, int handshakeMaxSize)
@@ -130,7 +131,12 @@ namespace JamesFrowen.SimpleWeb
         private byte[] CreateHash(byte[] keyBuffer)
         {
             Log.Verbose($"Handshake Hashing {Encoding.ASCII.GetString(keyBuffer, 0, MergedKeyLength)}");
-            return sha1.ComputeHash(keyBuffer, 0, MergedKeyLength);
+            lock (sha1Lock)
+            {
+                // sha1 is not thread safe, so we need lock so we only use it on 1 thread at once
+                // lock is simplier than thread static and trying to dispose everything when server stops
+                return sha1.ComputeHash(keyBuffer, 0, MergedKeyLength);
+            }
         }
 
         private static void CreateResponse(byte[] keyHash, byte[] responseBuffer)
